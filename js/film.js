@@ -37,9 +37,12 @@ export function idle(step,d,t,sp,a){ /* sp = {tr,t} while she speaks */
 export class Actor{constructor(R){this.R=R;this.face=new Face();}
  draw(s,t,o={}){const R=this.R,f=this.face;f.mouth(o.sp?mouthAt(o.sp.tr,o.sp.t):(o.mouth||'n'),t);f.look(s.shutEyes?'closed':(o.eyes||'open'),t);R.shot({...s,face:f,alpha:o.alpha},t);}}
 /* ---- the film ---- */
+function jobsOf(d,L){const jobs=[];for(const l of L){const w=words(l.text);if(l.big>0&&l.big<w.length){l.a=w.slice(0,l.big).join(' ').replace(/[,;:]$/,'')+',';l.b=w.slice(l.big).join(' ');}else l.a=l.text;}
+ if(d.start==='um')jobs.push(['um',"Um... er... hello."]);L.forEach((l,i)=>{jobs.push([i+'a',l.a]);if(l.b)jobs.push([i+'b',l.b]);});return jobs;}
+/* she learns the words early, while they still write */
+export function learn(d,voice){if(!voice.ready)return;const sp=SPEED[d.speed]||1;for(const [,x] of jobsOf(d,lines(d)))voice.say(x,sp);}
 export async function makeFilm(d,voice,onp){const L=lines(d),sp=SPEED[d.speed]||1,jobs=[];
- for(const l of L){const w=words(l.text);if(l.big>0&&l.big<w.length){l.a=w.slice(0,l.big).join(' ').replace(/[,;:]$/,'')+',';l.b=w.slice(l.big).join(' ');}else l.a=l.text;}
- if(d.start==='um')jobs.push(['um',"Um... er... hello."]);L.forEach((l,i)=>{jobs.push([i+'a',l.a]);if(l.b)jobs.push([i+'b',l.b]);});
+ jobs.push(...jobsOf(d,L));
  const tr={};let n=0;for(const [k,x] of jobs){tr[k]=await voice.say(x,sp);onp&&onp(++n/jobs.length);}
  const conn=score(d),S=[],say=[],snd=[],caps=[];let t=0;const seg=(dur,fn,o={})=>{S.push({a:t,b:t+dur,fn,...o});t+=dur;};
  const set=h=>['open','heart','paper'].includes(h);
