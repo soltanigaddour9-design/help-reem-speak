@@ -12,7 +12,10 @@ async function init(){
   const m=await fetchBar(base+'voice/reem.onnx',p=>postMessage({type:'load',p}));
   ses=await ort.InferenceSession.create(m,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
   postMessage({type:'ready'});}
+/* names and Arabic words, written the way an English voice reads them well */
+const SAY={reem:'Ream',adel:'Aadil',layan:'Laayaan',kader:'Kahder',allah:'Allaah',quran:'Kor-aan',abaya:'abaaya',inshallah:'inshaa Allaah',alhamdulillah:'Alhamdu lillaah',riyadh:'Riyaadh'};
 async function ipa(text){
+  text=text.replace(/[A-Za-z]+/g,w=>SAY[w.toLowerCase()]||w);
   const parts=text.replace(/[“”"]/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ').split(/([.,!?;:…]+)/);let s='';
   for(let i=0;i<parts.length;i+=2){const t=(parts[i]||'').trim(),p=(parts[i+1]||'').slice(0,1).replace('…',',');
     if(t){const r=await phonemize(t,'en-gb-x-rp').catch(()=>phonemize(t,'en-gb'));s+=(s&&!s.endsWith(' ')?' ':'')+(Array.isArray(r)?r.join(' '):r).trim();}

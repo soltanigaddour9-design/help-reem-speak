@@ -1,6 +1,6 @@
 /* Live link between the phones and the teacher's screen. Free public relays (MQTT over WebSocket), several at once,
    and every message is locked (AES-GCM) with a key made from the room name, so the relays cannot read it. */
-const RELAYS=[['wss://broker.hivemq.com:8884/mqtt',{}],['wss://broker.emqx.io:8084/mqtt',{}],['wss://public.cloud.shiftr.io:443/mqtt',{username:'public',password:'public'}],['wss://test.mosquitto.org:8081/mqtt',{}]];
+const RELAYS=[['wss://broker.hivemq.com:8884/mqtt',{}],['wss://broker.emqx.io:8084/mqtt',{}],['wss://public.cloud.shiftr.io:443/mqtt',{username:'public',password:'public'}],['wss://mqtt.eclipseprojects.io:443/mqtt',{}],['wss://test.mosquitto.org:8081/mqtt',{}]];
 const te=new TextEncoder(),td=new TextDecoder();
 export function roomFromURL(){const p=new URLSearchParams(location.search);return (p.get('room')||'EP-RIYADH-SPEAK-31').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40);}
 export class Net{

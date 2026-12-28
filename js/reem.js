@@ -36,11 +36,11 @@ void main(){vec2 p=u;
  c*=flick;float a=al*alpha;if(fade>0.)a*=smoothstep(0.,fade,u.x)*smoothstep(0.,fade,1.-u.x);
  gl_FragColor=vec4(c*a,a);}`;
 const FB=HP+`uniform vec4 col;uniform float soft;void main(){float d=length(u*2.-1.);float a=pow(max(0.,1.-d),soft);gl_FragColor=vec4(col.rgb*a,col.a*a);}`;
-const FC=HP+`uniform float asp,t,alpha,par;uniform vec3 beam;uniform float mode;
+const FC=HP+`uniform float asp,t,alpha,par;uniform vec3 beam;uniform float mode,nl;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(vec2(i,1.)),h(vec2(i+1.,1.)),f);}
 void main(){vec2 p=vec2(u.x*asp,u.y);
  if(mode<.5){float s=n(p.x*2.3+3.+par)*.6+n(p.x*7.+par*2.)*.4;vec3 c=vec3(.018,.026,.115)+vec3(.02,.055,.21)*pow(s,2.)*(1.15-u.y)+beam*.05*(1.-u.y);
-  float x=(u.x-.5)*asp+par*.12;float y=.60-x*.20-.05*sin(x*1.7+.4+sin(t*.12)*.3);float d=abs(u.y-y);float g=exp(-d*230.)*1.2+exp(-d*34.)*.34;c+=vec3(.93,.08,.50)*g*(.86+.14*sin(t*1.3+x*3.));
+  float x=(u.x-.5)*asp+par*.12;float y=.60-x*.20-.05*sin(x*1.7+.4+sin(t*.12)*.3);float d=abs(u.y-y);float g=exp(-d*230.)*1.2+exp(-d*34.)*.34;c+=(1.-nl)*vec3(.93,.08,.50)*g*(.86+.14*sin(t*1.3+x*3.));
   float v=1.-.55*pow(length((u-.5)*vec2(1.1,1.2)),2.);gl_FragColor=vec4(c*v*alpha,alpha);}
  else {vec2 q=vec2((u.x-.5)*asp-par,u.y+.12);float a=atan(q.x,q.y);float cone=exp(-pow(a/.17,2.)*1.6)*smoothstep(1.25,.05,u.y)*.34;cone*=.88+.12*n(a*30.+t*.25);
   float c2=exp(-pow((a+.46+.04*sin(t*.3))/.06,2.))*.10+exp(-pow((a-.46+.04*sin(t*.27))/.06,2.))*.10;c2*=smoothstep(1.1,0.,u.y);
@@ -80,7 +80,7 @@ export class Reem{
   g.uniform1f(U.ta,x.ta);g.uniform4fv(U.head,HEAD[set]);const hv=o.hv||[0,0,0];g.uniform3f(U.hv,hv[0],hv[1],hv[2]);g.uniform1f(U.sway,o.sway||0);g.uniform1f(U.breathe,o.breathe||0);g.uniform1f(U.bodyw,kd==='m'?1:0);g.uniform1f(U.jaw,o.jaw||0);g.uniform1f(U.ro,kd==='h'?.012:Math.min(.013,.010/Math.max(.5,r[3])));
   g.uniform1f(U.alpha,(o.alpha===undefined?1:o.alpha)*(this.ga===undefined?1:this.ga));g.uniform1f(U.fade,o.fade||0);g.uniform1f(U.flick,o.flick||1);g.drawArrays(g.TRIANGLE_STRIP,0,4);}
  blob(cx,cy,rx,ry,col,soft=1.6){const g=this.g,P=this.P.b;this.use(P,[cx-rx,cy-ry,rx*2,ry*2]);const ga=this.ga===undefined?1:this.ga;g.uniform4f(P.u.col,col[0]*ga,col[1]*ga,col[2]*ga,(col[3]||0)*ga);g.uniform1f(P.u.soft,soft);g.drawArrays(g.TRIANGLE_STRIP,0,4);}
- full(mode,t,par=0,alpha=1){const g=this.g,P=this.P.c;this.use(P,[0,0,this.a,1]);g.uniform1f(P.u.t,t%900);g.uniform1f(P.u.mode,mode);g.uniform1f(P.u.par,par);g.uniform1f(P.u.alpha,alpha*(this.ga===undefined?1:this.ga));g.uniform3fv(P.u.beam,this.L().beam);g.drawArrays(g.TRIANGLE_STRIP,0,4);}
+ full(mode,t,par=0,alpha=1){const g=this.g,P=this.P.c;this.use(P,[0,0,this.a,1]);g.uniform1f(P.u.t,t%900);g.uniform1f(P.u.mode,mode);g.uniform1f(P.u.par,par);g.uniform1f(P.u.nl,this.noline?1:0);g.uniform1f(P.u.alpha,alpha*(this.ga===undefined?1:this.ga));g.uniform3fv(P.u.beam,this.L().beam);g.drawArrays(g.TRIANGLE_STRIP,0,4);}
  cover(key,cam){const a=this.a,ia=this.tx[key].ta;let h=cam.z||1,w=h*ia;if(w<a*(cam.z||1)){w=a*(cam.z||1);h=w/ia;}let x=a/2-cam.x*w,y=.5-cam.y*h;x=Math.min(0,Math.max(a-w,x));y=Math.min(0,Math.max(1-h,y));return[x,y,w,h];}
  /* a shot = one camera */
  shot(s,t){const o=s.o||{};this.ga=s.alpha===undefined?1:s.alpha;const f=s.face,k=s.k;
