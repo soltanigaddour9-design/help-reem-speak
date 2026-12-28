@@ -76,7 +76,7 @@ export async function makeFilm(d,voice,onp){const L=lines(d),sp=SPEED[d.speed]||
  const big=conn>=58;snd.push([big?'ovation':'polite',t-.5,big?1:.8]);
  if(big){seg(2.4,(u)=>[{k:'still',key:'g20',cam:{x:.5,y:.5,z:1.05}},{k:'still',key:'g21',alpha:ease(u*2.2),cam:{x:.5,y:.5,z:1.05}}],{cut:1});seg(2.6,(u)=>({k:'still',key:'g46',dyed:1,cam:{x:mix(.60,.54,u),y:.5,z:mix(1.25,1.08,u)},air:.5}),{cut:1,conf:1});}
  else seg(3.2,(u)=>({k:'still',key:'g20',cam:{x:mix(.45,.55,u),y:.5,z:1.15}}),{cut:1});
- const cr=t;seg(4.4,(u,q)=>({k:'still',key:'g28',cam:{x:.62,y:.55,z:mix(1.12,1.0,ease(u))},air:.8}),{soft:.6,conf:big?1:0});
+ const cr=t;seg(4.4,(u,q)=>({k:'still',key:'g28',dyed:1,cam:{x:.62,y:.55,z:mix(1.12,1.0,ease(u))},air:.8}),{soft:.6,conf:big?1:0});
  return{S,say,snd,caps,total:t,music:mus,credits:cr,spEnd,conn,L,d,big};}
 export class Player{ /* draws a film at time q and plays its sound */
  constructor(R,snds,ac,out){this.R=R;this.A=new Actor(R);this.sn=snds;this.ac=ac;this.out=out;this.bits=[];}
