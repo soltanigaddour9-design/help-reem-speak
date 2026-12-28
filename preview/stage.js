@@ -7,10 +7,10 @@ const got={},ring=$('#play');async function blob(u){const r=await fetch(u);if(!r
 const clip=u=>{const v=document.createElement('video');v.playsInline=true;v.muted=true;v.preload='auto';v.setAttribute('playsinline','');v.src=u;return v;};
 /* one video + where the face is in every picture + live lips */
 class Take{constructor(cv,url,mats,mouth,loop){this.cv=cv;this.x=cv.getContext('2d',{alpha:false});this.v=clip(url);this.v.loop=!!loop;this.M=mats;this.mouth=mouth;this.i=0;this.b=document.createElement('canvas');this.b.width=cv.width;this.b.height=cv.height;this.bx=this.b.getContext('2d',{alpha:false});this.ok=false;
-  const grab=t=>{this.i=Math.max(0,Math.min(this.M.length-1,Math.round(t*30-.01)));this.bx.drawImage(this.v,0,0,cv.width,cv.height);this.ok=true;};
+  const grab=t=>{this.i=Math.max(0,Math.min(this.M.length-1,Math.round(t*30-.01)));this.bx.drawImage(this.v,0,0,cv.width,cv.height);this.ok=this.dirty=true;};
   if('requestVideoFrameCallback' in HTMLVideoElement.prototype){const f=(n,m)=>{grab(m.mediaTime);this.v.requestVideoFrameCallback(f);};this.v.requestVideoFrameCallback(f);}else this.poll=()=>{if(this.v.readyState>1)grab(this.v.currentTime);};
   this.v.addEventListener('seeked',()=>{if(this.poll)this.poll();});}
- draw(lips){if(this.poll)this.poll();if(!this.ok)return;this.x.drawImage(this.b,0,0);if(lips)this.mouth.draw(this.x,lips,this.M[this.i]);}}
+ draw(lips){if(this.poll)this.poll();if(!this.ok||!(this.dirty||lips||this.was))return;this.dirty=false;this.was=!!lips;this.x.drawImage(this.b,0,0);if(lips)this.mouth.draw(this.x,lips,this.M[this.i]);}}
 for(const c of ['#new','#talk'])pic('film0.webp').then(i=>{if(!window.__t)$(c).getContext('2d',{alpha:false}).drawImage(i,0,0,1200,900);}).catch(()=>{});
 let film,talk,old,line=[],t0=0;const [mi,mm]=await Promise.all([pic('mouth.webp'),J('mouth.json')]),mouth=()=>new Mouth(mi,mm);
 const [fm,tm,ln]=await Promise.all([J('film_m.json'),J('talk_m.json'),J('line.json')]);
